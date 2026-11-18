@@ -9,6 +9,8 @@ with what was verified, the cause and the fix. Identifiers are those of `KNOWN_D
 
 ### UTILS-D-1 — `FlexoProperties` no longer stores its entries sorted on Java 9 and later  ·  `DONE`
 
+**GitHub:** [openflexo-team/openflexo-utils#3](https://github.com/openflexo-team/openflexo-utils/issues/3)
+
 **Symptom.** A dictionary of the localization (`*.dict`) saved by the application is written in the order of a hash table: adding four entries to `DianaLocalization/English.dict` changed more than 500 lines.
 
 **Verified.** `FlexoProperties` sorted by overriding `keys()`, which `Properties.store` used up to Java 8. Since Java 9 it writes the elements of `entrySet()`.
