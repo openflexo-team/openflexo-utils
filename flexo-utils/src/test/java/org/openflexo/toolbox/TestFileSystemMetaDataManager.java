@@ -119,4 +119,25 @@ public class TestFileSystemMetaDataManager extends TestCase {
 
 	}
 
+	/**
+	 * Setting a null value removes the entry of that file, and that one only
+	 */
+	@Test
+	@TestOrder(4)
+	public void testRemoveProperty() throws IOException {
+
+		fsMetaDataManager.setProperty("key4", "value4bis", dir1, true);
+
+		fsMetaDataManager.setProperty("key4", null, file2, true);
+
+		assertNull(fsMetaDataManager.getProperty("key4", file2));
+		assertEquals("value4bis", fsMetaDataManager.getProperty("key4", dir1));
+		assertEquals("value5", fsMetaDataManager.getProperty("key5", file3));
+
+		File metaDataFile2 = new File(dir1, ".metadata");
+		assertFalse(FileUtils.fileContents(metaDataFile2).contains("file2.key4"));
+		assertTrue(FileUtils.fileContents(metaDataFile2).contains("key4=value4bis"));
+
+	}
+
 }

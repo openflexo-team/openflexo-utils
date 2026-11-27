@@ -152,8 +152,21 @@ public class FileSystemMetaDataManager {
 		public void setProperty(String key, String value, File f, boolean save) {
 
 			if (value == null) {
-				remove(key);
-				// System.err.println("Error: cannot set null value for key=" + key + " file: " + f + " in " + directory);
+				// The entry of a file is stored under its name: removing the bare key left the former value of that file in place
+				String storedKey;
+				if (f.equals(directory)) {
+					storedKey = key;
+				}
+				else if (f.getParentFile().equals(directory)) {
+					storedKey = f.getName() + "." + key;
+				}
+				else {
+					System.err.println("Error: cannot remove metadata for that file: " + f + " in " + directory);
+					return;
+				}
+				if (remove(storedKey) != null && save) {
+					save();
+				}
 				return;
 			}
 
